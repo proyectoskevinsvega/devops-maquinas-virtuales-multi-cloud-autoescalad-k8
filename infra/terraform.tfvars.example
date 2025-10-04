@@ -1,0 +1,182 @@
+# Archivo de ejemplo de variables para VMSS
+# Copia este archivo a terraform.tfvars y modifica los valores según tus necesidades
+
+# =============================================================================
+# CONFIGURACIÓN BÁSICA
+# =============================================================================
+
+# Nombre del proyecto
+project_name = "vmss-app"
+
+# Entorno de despliegue (dev, staging, prod)
+environment = "prod"
+
+# Región de Azure donde desplegar
+location = "West Europe"
+
+# =============================================================================
+# CONFIGURACIÓN DE VMSS
+# =============================================================================
+
+# SKU de las máquinas virtuales
+# Opciones populares:
+# - Standard_B1s (1 vCPU, 1 GB RAM) - Para desarrollo
+# - Standard_B2s (2 vCPU, 4 GB RAM) - Para producción pequeña
+# - Standard_B4s (4 vCPU, 8 GB RAM) - Para producción media
+# - Standard_D2s_v3 (2 vCPU, 8 GB RAM) - Para producción alta
+vm_sku = "Standard_B2s"
+
+# Número de instancias
+min_instances = 1
+max_instances = 10
+
+# =============================================================================
+# CONFIGURACIÓN DE AUTOESCALADO
+# =============================================================================
+
+# Umbrales de CPU para autoescalado
+cpu_threshold_up   = 70  # Escalar cuando CPU > 70%
+cpu_threshold_down = 30  # Reducir cuando CPU < 30%
+
+# =============================================================================
+# CONFIGURACIÓN DE LA APLICACIÓN
+# =============================================================================
+
+# Imagen Docker de la aplicación
+app_image = "vmss-app:latest"
+
+# Puerto de la aplicación
+app_port = 8080
+
+# =============================================================================
+# CONFIGURACIÓN DE SEGURIDAD
+# =============================================================================
+
+# Usuario administrador
+admin_username = "azureuser"
+
+# Clave pública SSH (generar con: ssh-keygen -t rsa -b 4096)
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC..."
+
+# =============================================================================
+# CONFIGURACIÓN DE RED
+# =============================================================================
+
+# Espacio de direcciones de la VNet
+vnet_address_space = ["10.0.0.0/16"]
+
+# Prefijo de direcciones de la subnet
+subnet_address_prefix = "10.0.1.0/24"
+
+# Prefijo de direcciones de la subnet del Load Balancer
+lb_subnet_prefix = "10.0.2.0/24"
+
+# =============================================================================
+# CONFIGURACIÓN DE MONITOREO
+# =============================================================================
+
+# Días de retención de logs
+log_retention_days = 30
+
+# =============================================================================
+# CONFIGURACIÓN DE CONTAINER REGISTRY
+# =============================================================================
+
+# Crear Azure Container Registry
+create_acr = false
+
+# SKU del Container Registry (Basic, Standard, Premium)
+acr_sku = "Basic"
+
+# =============================================================================
+# CONFIGURACIÓN DE ALMACENAMIENTO
+# =============================================================================
+
+# Nivel del Storage Account
+storage_account_tier = "Standard"
+
+# Tipo de replicación del Storage Account
+storage_replication_type = "LRS"
+
+# =============================================================================
+# CONFIGURACIÓN DE LOAD BALANCER
+# =============================================================================
+
+# SKU del Load Balancer
+lb_sku = "Standard"
+
+# Ruta del health probe
+lb_health_probe_path = "/health"
+
+# Intervalo del health probe en segundos
+lb_health_probe_interval = 5
+
+# Timeout del health probe en segundos
+lb_health_probe_timeout = 2
+
+# =============================================================================
+# CONFIGURACIÓN DE TAGS
+# =============================================================================
+
+# Tags adicionales para los recursos
+additional_tags = {
+  Owner       = "DevOps Team"
+  CostCenter  = "IT"
+  Project     = "VMSS App"
+  Environment = "Production"
+}
+
+# =============================================================================
+# CONFIGURACIÓN DE BACKUP
+# =============================================================================
+
+# Habilitar backup automático
+enable_backup = false
+
+# Días de retención del backup
+backup_retention_days = 7
+
+# =============================================================================
+# CONFIGURACIÓN DE ALERTAS
+# =============================================================================
+
+# Habilitar alertas de monitoreo
+enable_alerts = true
+
+# Email para alertas
+alert_email = "admin@example.com"
+
+# =============================================================================
+# CONFIGURACIÓN DE DNS
+# =============================================================================
+
+# Nombre DNS para el Load Balancer
+dns_name = "vmss-app"
+
+# Dominio para el Load Balancer
+domain_name = "example.com"
+
+# =============================================================================
+# EJEMPLOS DE CONFIGURACIÓN POR ENTORNO
+# =============================================================================
+
+# DESARROLLO
+# vm_sku = "Standard_B1s"
+# min_instances = 1
+# max_instances = 3
+# cpu_threshold_up = 80
+# cpu_threshold_down = 20
+
+# STAGING
+# vm_sku = "Standard_B2s"
+# min_instances = 1
+# max_instances = 5
+# cpu_threshold_up = 75
+# cpu_threshold_down = 25
+
+# PRODUCCIÓN
+# vm_sku = "Standard_B4s"
+# min_instances = 2
+# max_instances = 20
+# cpu_threshold_up = 70
+# cpu_threshold_down = 30

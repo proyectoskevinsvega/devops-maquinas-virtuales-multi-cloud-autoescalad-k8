@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  vmss-app:
+    build: .
+    container_name: vmss-app
+    ports:
+      - "80:8080"
+    environment:
+      - PORT=8080
+      - ENVIRONMENT=production
+      - INSTANCE_ID=vmss-instance-${HOSTNAME}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - vmss-network
+
+networks:
+  vmss-network:
+    driver: bridge
